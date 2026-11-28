@@ -11,4 +11,11 @@ These are the **seven questions a potential renter might ask Miribeth**:
 7. **Deposit Fund:** How can I track what I’ve built up, and when can I use it to buy a home?
 
 8. PLACES
+CENTRAL
+LAWRENCE HILL
+ST.GEORGE
+HOTWELLS AND HABOURSIDE
+ST GEORGE WEST
+EASTON
+EASTVILLE
 
