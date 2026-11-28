@@ -11,11 +11,13 @@ These are the **seven questions a potential renter might ask Miribeth**:
 7. **Deposit Fund:** How can I track what I’ve built up, and when can I use it to buy a home?
 
 8. PLACES
-CENTRAL
-LAWRENCE HILL
-ST.GEORGE
-HOTWELLS AND HABOURSIDE
-ST GEORGE WEST
-EASTON
-EASTVILLE
+
+Rank & Ward	Composite Score	Sale Median	Annual 2% Fund	3-Year Fund (At Buying Eligibility)	5-Year Fund (ILR / Long-Term Stay)	Private Renter Households
+1. Central.     98.1	      £270,000	    £5,400 / yr	   £16,200	                         £27,000	                            3,764
+2. Lawrence Hill 85.3	      £275,000	    £5,500 / yr	    £16,500	                         £27,500	                             2,457
+3. St George Central. 66.6	£302,500	    £6,050 / yr	    £18,150	                         £30,250	                               1,424
+4. Hotwells & Harbourside 58.6	£379,000	£7,580 / yr    	£22,740	                         £37,900	                               1,431
+5. St George West  58.4    	£332,500	    £6,650 / yr	    £19,950	                         £33,250	                                1,027
+6. Easton.     58.1	        £360,000	    £7,200 / yr	    £21,600                         	£36,000                                	1,932
+7. Eastville. 57.6	        £330,000	    £6,600 / yr	    £19,800	                         £33,000	                               1,826
 
