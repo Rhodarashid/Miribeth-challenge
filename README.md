@@ -1,5 +1,30 @@
 # Miribeth-challenge
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 These are the **seven questions a potential renter might ask Miribeth**:
 
 1. **Condition:** Is the home in good condition, and who handles repairs?
