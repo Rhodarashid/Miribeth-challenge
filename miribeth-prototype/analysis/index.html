@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miribeth | Bristol pilot</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152c2c;background:#f6f4ed}body{max-width:1100px;margin:auto;padding:24px}header{background:#123c38;color:white;padding:32px;border-radius:18px}h1{font-size:clamp(32px,6vw,65px);margin:0}h2{margin:0 0 12px}section{background:white;padding:22px;border-radius:14px;margin:18px 0}a{color:#075e51}header a{color:#c8f2e6}label{display:block;margin:10px 0}input,button{font:inherit}button{padding:6px 12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}svg{width:100%;max-height:530px}svg path{stroke:#fff;stroke-width:1.2;fill-rule:evenodd}.scroll{overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.cards article{background:#eaf4ee;padding:14px;border-radius:12px}.meta{color:#415654;font-size:.9em}summary{cursor:pointer} @media print{section{break-inside:avoid}body{padding:0}}
+</style>
+<header><h1>Where Bristol launches</h1><p>Miribeth’s 125-home pilot · Initial ward analysis</p><nav><a href="#rank">Rankings</a> · <a href="#map">Map</a> · <a href="#campaign">Campaign</a> · <a href="#pitch">Pitch</a> · <a href="#method">Method</a></nav></header>
+<section id="rank"><h2>Ward shortlist</h2><p>Central and Lawrence Hill lead across all three tested weight settings. Start acquisition due diligence in Lawrence Hill and check Central’s property mix, service charges, student households and current stock. St George Central is a useful third candidate at the default weights.</p>
+<label for="weight">Weight on lower purchase price <output id="weightValue">55</output>% · remaining weight on private renter share</label>
+<input id="weight" type="range" min="0" max="100" value="55"><button id="download" type="button">Export scores as CSV</button>
+<p class="meta">30 wards scored using the year ending March 2023 and Census 2021. Four wards have missing verified prices in this snapshot.</p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Ward</th><th>Sale median</th><th>Private renter share</th><th>Private renter households</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="map"><h2>Bristol ward map</h2><p><a href="https://opendata.bristol.gov.uk/api/download/v1/items/793b569f6f56442bb9e6761f249edd90/geojson?layers=4">Download Bristol ward boundaries (GeoJSON)</a> or <a href="https://www.bristol.gov.uk/council/statistics-census-information/ward-profile-data">open the council’s ward map</a>.</p>
+<label>Load the downloaded GeoJSON <input type="file" id="geo" accept=".geojson,.json"></label><p id="mapStatus" aria-live="polite">Load boundaries to shade wards by score. Darker green indicates a higher score. Grey indicates an unscored ward.</p><svg id="wardMap" viewBox="0 0 600 520" role="img" aria-label="Ward score map"></svg></section>
+<section id="campaign"><h2>Campaign drafts</h2><p>Audience hypotheses for testing. Census tenure describes all private renter households. The public snapshot does not tell us which households are saving for a deposit or how many fit either audience.</p>
+<div class="cards"><article><h3>Renters saving with a partner</h3><p><strong>Evidence and placement.</strong> Central has 3,764 private renter households and the highest renter share among ranked wards. Try a Bristol-wide housing search ad and a Central community newsletter. Test responses from renters who say they are saving with a partner.</p><p><strong>Landing page.</strong> Saving together for a home of your own? Rent a Miribeth home at market rent and build a portable Deposit Fund. After each full year, the fund grows by 2% of the rental home’s value at the start of your tenancy. It’s released when you buy a home of your own. Register interest in the Bristol pilot.</p></article>
+<article><h3>Renting households with children</h3><p><strong>Evidence and placement.</strong> Lawrence Hill has 2,457 private renter households, and 28.3% of all households have dependent children. St George Central has 1,424 private renter households and 27.9% of all households have dependent children. Test general community newsletters and noticeboards in both wards, subject to placement permission.</p><p><strong>Social post.</strong> Renting while saving for a future home? As a Miribeth tenant, you pay market rent and build a portable Deposit Fund. For each full year, it grows by 2% of the home’s value when your tenancy started. You can use it towards a home of your own when you buy. Register interest in the Bristol pilot.</p></article></div>
+<p class="meta">AI tool for both drafts: ChatGPT. Prompt brief for landing page: draft a Central renter-facing landing hero for people saving with a partner using the written Miribeth terms and verified ward totals. Prompt brief for social post: write short social copy for renting households with children in Lawrence Hill and St George Central with the same terms. Preserve market rent, full-year accrual, portability and release at purchase. Use no testimonials or credit promises. Review the drafts against the supplied message checker before submission.</p></section>
+<section id="pitch"><h2>Three-minute pitch</h2><div class="cards">
+<article><h3>1. The decision · 35s</h3><p>Miribeth is planning 125 Bristol homes. We compared wards on the cost to buy and the concentration of renters. Lawrence Hill is our first acquisition check. Central leads the numerical screen and needs a closer look at stock and renter mix.</p></article>
+<article><h3>2. The evidence · 65s</h3><p>Show the first three rows. Lawrence Hill combines a £275,000 historical median with 2,457 private renter households. Move the slider to 40% and 70% to show how third place changes while Central and Lawrence Hill remain the top two. The ranking uses 2023 sales and 2021 Census data.</p></article>
+<article><h3>3. The outreach · 45s</h3><p>Show the two draft messages. The geographic evidence guides placement. The audience definitions still need validation with Census tenure-by-composition data and opt-in responses.</p></article>
+<article><h3>4. The next decision · 35s</h3><p>Before buying, update sales by property type, check local rent and stock, and measure how many private renters fit each household group. Re-run the ranking and use the resulting shortlist to scope the first pilot phase.</p></article></div></section>
+<section id="method"><h2>Data and reproducibility</h2>
+<p>The raw snapshot is embedded in this HTML as CSV. Open the file in a browser and move the slider to reproduce the calculation. The purchase score equals the share of other scored wards with a strictly higher median price. The renter score equals the share with a strictly lower unrounded private rental share. Each score is expressed out of 100, and the final score is the weighted sum. Ties share a rank. The starting weights of 55% and 45% are judgement calls. The export records both component scores and the active weight.</p>
+<ul><li>Sale medians and household composition were transcribed from Bristol City Council’s <a href="https://www.bristol.gov.uk/files/documents/234-southmead-ward-map/file">ward profile report</a>, which quotes ONS house price statistics from HM Land Registry data and ONS Census 2021. The underlying open datasets are identified in the challenge pack as OGL v3.0.</li><li>Private renter counts and total household counts were transcribed from <a href="https://www.factscount.co.uk/bristol/your-area/">Bristol Counts’ display of Census 2021 tenure</a>. Underlying Census data is OGL v3.0. Sources accessed 28 November 2026. Boundary data is <a href="https://open-data.org.uk/dataset/bristol/793b569f6f56442bb9e6761f249edd90_4">Bristol City Council ward boundaries, OGL v3.0</a>. Verify ward boundaries for historical comparisons.</li><li>Sale figures pool all dwelling types and describe transactions, so different property mixes can change the median. No local yield or separate ward rent is estimated. The four wards with unavailable verified prices are listed as unscored. The present model starts from public published aggregates.</li><li>To size the two audience groups, use <a href="https://www.nomisweb.co.uk/datasets/c2021rm135">Nomis RM135</a> at ward level. Filter to private rented. Sum married/civil-partner and cohabiting couple households without children for the couple group. Sum couple and lone-parent categories with dependent children for the family group. Exclude all-student households and avoid adding category subtotals to their children. Count household composition as a proxy and measure deposit-saving intent separately.</li></ul></section>
+<script id="snapshot" type="text/plain">Ashley,380000,3163,8324,21.9
+Avonmouth and Lawrence Weston,285000,1292,9012,32.6
+Bedminster,397575,1565,5782,22.4
+Bishopston and Ashley Down,,1562,5050,29.1
+Bishopsworth,315000,859,5140,27.6
+Brislington East,325000,980,5176,29.4
+Brislington West,380000,1041,5003,27.3
+Central,270000,3764,6488,10.4
+Clifton,,2711,5666,13.3
+Clifton Down,,2890,4920,11.8
+Cotham,390000,2406,4807,14.1
+Easton,360000,1932,5897,26.4
+Eastville,330000,1826,6099,28.3
+Filwood,291000,710,5406,35.8
+Frome Vale,320500,1182,5618,26.8
+Hartcliffe and Withywood,260000,732,7586,36.1
+Henbury and Brentry,300000,865,5562,30.9
+Hengrove and Whitchurch Park,301750,1032,7740,29.6
+Hillfields,317000,1057,5033,32.7
+Horfield,375000,1559,5429,27
+Hotwells and Harbourside,379000,1431,2832,10.4
+Knowle,376500,846,5408,32.9
+Lawrence Hill,275000,2457,7652,28.3
+Lockleaze,331375,1051,4996,31.8
+Redland,590000,1591,5162,30
+St George Central,302500,1424,5551,27.9
+St George Troopers Hill,326000,582,2798,25.6
+St George West,332500,1027,3174,23.9
+Southmead,305000,865,5050,32.4
+Southville,400000,2008,5775,21.2
+Stockwood,311000,519,4967,27.2
+Stoke Bishop,530000,530,4392,29.1
+Westbury-on-Trym and Henleaze,,1074,8109,31.7
+Windmill Hill,415050,1682,6030,25.7</script>
+<script>
+const byId = id => document.getElementById(id);
+const wards = byId('snapshot').textContent.trim().split('\n').map(line => {
+  const [name, price, renters, households, children] = line.split(',');
+  return {name, price: Number(price), renters: Number(renters), households: Number(households), children: Number(children), share: renters / households};
+});
+const pound = new Intl.NumberFormat('en-GB', {style:'currency',currency:'GBP',maximumFractionDigits:0});
+const count = new Intl.NumberFormat('en-GB');
+const eligible = wards.filter(w => w.price > 0);
+let ranked = [];
+let features = [];
+function rank() {
+  const weight = Number(byId('weight').value);
+  byId('weightValue').value = weight;
+  ranked = eligible.map(w => {
+    const priceScore = eligible.filter(other => other.price > w.price).length * 100 / (eligible.length-1);
+    const renterScore = eligible.filter(other => other.share < w.share).length * 100 / (eligible.length-1);
+    return {...w,priceScore,renterScore,score:(priceScore*weight+renterScore*(100-weight))/100};
+  }).sort((a,b) => b.score-a.score || a.name.localeCompare(b.name));
+  ranked.forEach((w,i) => w.rank = i && Math.abs(w.score-ranked[i-1].score)<1e-9 ? ranked[i-1].rank : i+1);
+  byId('rows').innerHTML = [...ranked,...wards.filter(w=>!w.price)].map(w =>
+    '<tr><td>'+(w.rank ?? '—')+'</td><td>'+w.name+'</td><td>'+(w.price?pound.format(w.price):'—')+'</td><td>'+(100*w.share).toFixed(1)+'%</td><td>'+count.format(w.renters)+'</td><td>'+(w.score?.toFixed(1) ?? '—')+'</td></tr>'
+  ).join('');
+  renderMap();
+}
+const normal = label => String(label ?? '').toLowerCase().replaceAll('&','and').replace(/[^a-z0-9]/g,'');
+function renderMap() {
+  if (!features.length) return;
+  const all = features.flatMap(f=>f.polygons.flat(2));
+  const xs = all.map(p=>p[0]*Math.cos(51.45*Math.PI/180)), ys=all.map(p=>p[1]);
+  const west=Math.min(...xs), east=Math.max(...xs), south=Math.min(...ys), north=Math.max(...ys);
+  const scale=Math.min(570/(east-west),490/(north-south));
+  const svg=byId('wardMap');
+  svg.replaceChildren();
+  let matched=0;
+  for(const f of features){
+    const name=Object.entries(f.properties ?? {}).find(([key])=>/^(name|ward_name|wd\d+nm)$/i.test(key))?.[1];
+    const ward=ranked.find(w=>normal(w.name)===normal(name));
+    if(ward) matched++;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('fill',ward?'hsl(159 48% '+(91-60*ward.score/100)+'%)':'#d9d9d9');
+    path.setAttribute('d',f.polygons.flatMap(poly=>poly.map(ring=>ring.map(([x,y],i)=>(i?'L':'M')+(15+(x*Math.cos(51.45*Math.PI/180)-west)*scale).toFixed(1)+' '+(15+(north-y)*scale).toFixed(1)).join(' ')+' Z')).join(' '));
+    const title=document.createElementNS(path.namespaceURI,'title');
+    title.textContent=ward?ward.name+' · '+ward.score.toFixed(1):String(name ?? 'Unknown ward')+' · unscored';
+    path.append(title);svg.append(path);
+  }
+  byId('mapStatus').textContent=matched+' scored wards matched to boundaries. Hover over a ward for its score.';
+}
+byId('geo').addEventListener('change',async event=>{
+  try{
+    const geo=JSON.parse(await event.target.files[0].text());
+    features=geo.features.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry?.type)).map(f=>({
+      properties:f.properties,polygons:f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates
+    }));
+    if(!features.length) throw new Error('No ward polygons found.');
+    renderMap();
+  }catch(error){features=[];byId('wardMap').replaceChildren();byId('mapStatus').textContent='Unable to read boundaries: '+error.message;}
+});
+byId('download').addEventListener('click',()=>{
+  const header='rank,ward,median_price,private_renter_households,total_households,private_renter_share,price_score,renter_score,score,price_weight_pct';
+  const lines=ranked.map(w=>[w.rank,w.name,w.price,w.renters,w.households,w.share.toFixed(6),w.priceScore.toFixed(3),w.renterScore.toFixed(3),w.score.toFixed(3),byId('weight').value].join(','));
+  const url=URL.createObjectURL(new Blob([[header,...lines].join('\n')],{type:'text/csv'}));
+  const link=document.createElement('a');link.href=url;link.download='miribeth_ward_rankings.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+byId('weight').addEventListener('input',rank);
+rank();
+</script></html>

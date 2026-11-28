@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miribeth | Promotion roadmap</title>
+<style>
+:root{--paper:#f6efe3;--ink:#293a30;--green:#263d32;--leaf:#dbe6d1;--gold:#d49c60;--edge:#ded1bd;--white:#fffaf1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(2rem,5vw,4.2rem)/1.07 Georgia,serif}h2{font-size:clamp(1.7rem,3vw,2.5rem)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #a5542f;outline-offset:3px}.wrap{width:min(1230px,calc(100% - 36px));margin:auto}header{background:var(--green);color:#fff6e7;padding:32px 0 35px}header strong{color:#f1c88e;letter-spacing:.06em}header h1{margin:10px 0}header p{color:#e3ece1}.section{padding-block:26px}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:16px}.panel,.stage{background:var(--white);border:1px solid var(--edge);border-radius:18px}.panel{padding:19px}.panel h2{margin-bottom:8px}.intro{color:#5b655a;font-size:.9rem}.web{height:420px;position:relative;margin-top:8px;isolation:isolate;background:radial-gradient(ellipse at center,#e4ebd9,transparent 70%)}.node{z-index:1;position:absolute;transform:translate(-50%,-50%);border:1px solid #9caa91;border-radius:14px;padding:9px 11px;min-height:52px;width:clamp(100px,16vw,148px);background:var(--white);line-height:1.25;font-weight:750;box-shadow:0 4px 12px #29403314}.node span{display:block;font-weight:500;font-size:.72rem;margin-top:3px}.node.hub{background:var(--green);color:white;border-color:var(--green)}.node[aria-pressed=true]{background:#ebca9e;border-color:#77512f;color:#263d32}.edge{position:absolute;height:2px;transform-origin:left center;background:#819984;opacity:.64;pointer-events:none}.edge.active{height:3px;background:#a75e36;opacity:1}.facts{display:grid;gap:10px;margin-top:16px}.facts div{border-top:1px solid var(--edge);padding-top:8px}.facts dt{font-weight:780}.facts dd{margin:3px 0 0;color:#4d5d51}.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.stage{padding:14px}.stage strong{color:#76482f}.stage p{margin-top:5px}.footer{margin-top:17px;color:#556055;font-size:.88rem}.footer p+p{margin-top:8px}@media(max-width:810px){.layout{grid-template-columns:1fr}.web{height:395px}}@media(max-width:520px){.web{height:440px}.node{width:92px;font-size:.79rem;padding:6px 4px}.node span{font-size:.64rem}.panel{padding:10px}.stages{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><strong>Miribeth · Bristol pilot</strong><h1>Promotion roadmap</h1><p>How Miribeth can reach renters and turn campaign interest into pilot enquiries.</p></div></header>
+<main class="wrap section">
+<div class="layout"><section class="panel" aria-labelledby="web-title"><h2 id="web-title">Campaign connections</h2><p class="intro">Select a node to see the audience, message, and action.</p><div id="web" class="web"></div></section>
+<section class="panel" aria-labelledby="detail-title"><h2 id="detail-title">Miribeth</h2><p id="detail-summary" aria-live="polite"></p><dl id="details" class="facts"></dl></section></div>
+<section class="section"><h2>Launch sequence</h2><div class="stages">
+<article class="stage"><h3><strong>1. Prepare</strong></h3><p>Confirm pilot locations, listings, move-in dates, and approved HomeStep wording. Ask potential partners about placement.</p></article>
+<article class="stage"><h3><strong>2. Test</strong></h3><p>Run the flat-tour advert and a search campaign with separate tracked links. Send both to the Bristol pilot page.</p></article>
+<article class="stage"><h3><strong>3. Learn</strong></h3><p>Compare registrations and cost per registration by channel. Check how many registrants fit the available homes and move-in dates.</p></article>
+</div><div class="footer"><p><strong>Video shot:</strong> Select Short video, show how it reaches Friends sharing, then follow the route to Pilot website and Register interest.</p><p>Partnerships and ad placements are proposals. Example homes and availability are illustrative. HomeStep supports a future home deposit.</p></div></section>
+</main>
+<script>
+const nodes = {
+  company:{name:'Miribeth',type:'Campaign owner',x:50,y:50,summary:'Run a Bristol pilot campaign around one- and two-bedroom rentals, with HomeStep Fund as the reason to choose Miribeth.',facts:[['Company priority','Reach renters whose location, budget and move-in date fit the pilot.'],['Core message','See the home, check the rent and understand how HomeStep supports a future deposit.'],['Primary action','Register interest in the Bristol pilot.'],['Success measure','Pilot registrations that match available home types and move-in windows.']]},
+  partner:{name:'Student partners',type:'Proposed outreach',x:22,y:26,summary:'Ask student unions, accommodation teams and student housing groups about approved campaign placements.',facts:[['Audience','Students moving out of halls and friends looking to share.'],['Asset','Housing newsletter tile or flatmate-group post with two bedrooms, rent per person and move-in date.'],['Action','Send visitors to example homes and the pilot interest link.'],['Measure','Visits and registrations from each partner link.']]},
+  social:{name:'Short video',type:'Instagram and TikTok',x:50,y:15,summary:'Use a brief flat tour to show a shared rental from a tenant’s perspective.',facts:[['Audience','Friends leaving halls and solo renters seeking their first private rental.'],['Asset','Show both rooms, the move-in date and a map pin. Close with HomeStep and the pilot invitation.'],['Action','Visit the pilot website and register interest.'],['Measure','Landing-page clicks and completed registrations.']]},
+  search:{name:'Rental search',type:'Search ads and listings',x:78,y:26,summary:'Reach people actively searching for one- or two-bedroom Bristol rentals.',facts:[['Audience','Solo renters and couples, including recent graduates planning to stay in Bristol.'],['Asset','Show total rent, bedrooms and local travel information. Use confirmed listing details when available.'],['Action','Filter homes by price, location and moving date.'],['Measure','Cost per registration and the share that fits available homes.']]},
+  friends:{name:'Friends sharing',type:'Two bedrooms',x:18,y:62,summary:'Show two separate bedrooms, cost per person if rent is split equally, and one clear move-in date.',facts:[['Channels','Student housing groups and short video.'],['HomeStep','Explain the fund without quoting a per-person allocation.']]},
+  solo:{name:'Solo renters',type:'One bedroom',x:50,y:81,summary:'Lead with total monthly rent, the move-in date, and the journey to campus or work.',facts:[['Channels','Short video and rental search.'],['HomeStep','Explain that it supports a deposit for a future home.']]},
+  couple:{name:'Couples',type:'One or two bedrooms',x:82,y:62,summary:'Show the total rent, practical layout and location so couples can judge what fits.',facts:[['Channels','Rental search and local Bristol groups, subject to placement approval.'],['HomeStep','Use the shared-tenancy wording once Miribeth confirms it.']]},
+  site:{name:'Pilot website',type:'Browse and register',x:83,y:89,summary:'Give every campaign a clear destination and one next action.',facts:[['Experience','Browse by location, bedrooms, rent and move-in date. Use the map to explore example homes.'],['Call to action','Register interest in the Bristol pilot.'],['Measure','Track visits and completed registrations by campaign link.']]}
+};
+const links=[['company','partner'],['company','social'],['company','search'],['company','site'],['partner','friends'],['social','friends'],['social','solo'],['search','solo'],['search','couple'],['friends','site'],['solo','site'],['couple','site']];
+const web=document.getElementById('web');
+const buttons={};
+const edges=[];
+function drawEdges(){
+  for(const {element,a,b} of edges){
+    const from=nodes[a],to=nodes[b],dx=(to.x-from.x)*web.clientWidth/100,dy=(to.y-from.y)*web.clientHeight/100;
+    element.style.left=from.x+'%';
+    element.style.top=from.y+'%';
+    element.style.width=Math.hypot(dx,dy)+'px';
+    element.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+  }
+}
+function select(id){
+  const node=nodes[id];
+  for(const [key,button] of Object.entries(buttons)) button.setAttribute('aria-pressed',String(key===id));
+  for(const {element,a,b} of edges)element.classList.toggle('active',a===id||b===id);
+  document.getElementById('detail-title').textContent=node.name;
+  document.getElementById('detail-summary').textContent=node.summary;
+  document.getElementById('details').replaceChildren(...node.facts.map(([key,value])=>{
+    const row=document.createElement('div'),term=document.createElement('dt'),definition=document.createElement('dd');
+    term.textContent=key;definition.textContent=value;row.append(term,definition);return row;
+  }));
+}
+for(const [a,b] of links){
+  const element=document.createElement('div');element.className='edge';element.setAttribute('aria-hidden','true');
+  edges.push({element,a,b});web.append(element);
+}
+for(const [id,node] of Object.entries(nodes)){
+  const button=document.createElement('button'),type=document.createElement('span');
+  button.type='button';button.className=id==='company'?'node hub':'node';
+  button.style.left=node.x+'%';button.style.top=node.y+'%';
+  button.textContent=node.name;type.textContent=node.type;button.append(type);
+  button.addEventListener('click',()=>select(id));
+  buttons[id]=button;web.append(button);
+}
+drawEdges();window.addEventListener('resize',drawEdges);select('company');
+</script></body></html>
