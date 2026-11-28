@@ -1,5 +1,9 @@
 # Miribeth-challenge
-
+## What to submit
+- [ ] **Code repository** with a README explaining how to re-run the pipeline, listing data sources and licences, and stating your assumptions
+- [ ] **Map and ranked shortlist** of areas and segments, with your reasoning and the model's weak spots stated plainly
+- [ ] **Campaign assets** for each target segment (plus video, if attempted), with the AI tool and prompt noted for each
+- [ ] **Pitch slides** for the demo
 
 
 
