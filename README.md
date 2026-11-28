@@ -50,3 +50,11 @@ Rank & Ward	Composite Score	Sale Median	Annual 2% Fund	3-Year Fund (At Buying El
 6. Easton.     58.1	        £360,000	    £7,200 / yr	    £21,600                         	£36,000                                	1,932
 7. Eastville. 57.6	        £330,000	    £6,600 / yr	    £19,800	                         £33,000	                               1,826
 
+
+
+
+Website code:
+1. [Prototype README and run instructions](miribeth-prototype/README.md)
+2. [Website source](miribeth-prototype/website/index.html)
+3. [Preliminary Bristol analysis and ward shortlist](miribeth-prototype/analysis/index.html)
+4. [Promotion roadmap](miribeth-prototype/campaign/promotion-roadmap.html)
