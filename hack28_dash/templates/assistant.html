@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1> AI Assistant</h1>
+    <p>Get instant insights about Bristol housing market</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Bristol Market Assistant</h5>
+            </div>
+            <div class="card-body" style="height: 500px; overflow-y: auto; background-color: #f8f9fa; border-radius: 8px; padding: 20px;">
+                <div id="chatMessages">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-start">
+                            <div style="background-color: #e3f2fd; color: #0d6efd; padding: 10px 15px; border-radius: 15px; max-width: 80%;">
+                                <small> Hello! I'm your Bristol Housing Assistant. Ask me about wards, prices, market insights, or campaign strategies!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="input-group">
+                    <input type="text" id="userInput" class="form-control" placeholder="Ask about Bristol housing..." onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button class="btn btn-primary" onclick="sendMessage()">ðŸ“¤ Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"> Quick Questions</h5>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="quickQuestion('What are the top wards?')">Top Wards</button>
+                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="quickQuestion('How many homes are analyzed?')">Total Homes</button>
+                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="quickQuestion('What are the housing prices?')">Housing Prices</button>
+                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="quickQuestion('Tell me about customer segments')">Customer Segments</button>
+                <button class="btn btn-outline-primary btn-sm me-2 mb-2" onclick="quickQuestion('What are your campaign recommendations?')">Campaign Tips</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: message})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            addMessage(data.response, "assistant");
+        } else {
+            addMessage("Sorry, I encountered an error. Please try again.", "assistant");
+        }
+    });
+}
+
+function quickQuestion(question) {
+    document.getElementById("userInput").value = question;
+    sendMessage();
+}
+
+function addMessage(text, sender) {
+    const chatMessages = document.getElementById("chatMessages");
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "mb-3";
+
+    const justifyClass = sender === "user" ? "justify-content-end" : "justify-content-start";
+    const bgColor = sender === "user" ? "#dcf8c6" : "#e3f2fd";
+    const textColor = sender === "user" ? "#056162" : "#0d6efd";
+    const icon = sender === "user" ? "ðŸ‘¤" : "ðŸ¤–";
+
+    msgDiv.innerHTML = `
+        <div class="d-flex ${justifyClass}">
+            <div style="background-color: ${bgColor}; color: ${textColor}; padding: 10px 15px; border-radius: 15px; max-width: 80%;">
+                <small>${icon} ${text}</small>
+            </div>
+        </div>
+    `;
+
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="page-header">
+        <h1>Business Overview</h1>
+        <p>Bristol Housing Market Analysis - 125 Homes Pilot</p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <h6 class="card-subtitle">Bristol Wards Analysed</h6>
+                    <div class="stat-value">{{ data.num_wards }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <h6 class="card-subtitle">Homes in Pilot</h6>
+                    <div class="stat-value">{{ data.num_homes }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <h6 class="card-subtitle">Analysis Status</h6>
+                    <div class="stat-value">85%</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <h6 class="card-subtitle">Top Opportunities</h6>
+                    <div class="stat-value">{{ data.top_wards|length }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Highest-Ranked Wards</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Ward Name</th>
+                                <th>Homes Analysed</th>
+                                <th>Market Potential</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ward in data.top_wards %}
+                            <tr>
+                                <td><span class="badge bg-primary">{{ ward.rank }}</span></td>
+                                <td><strong>{{ ward.name }}</strong></td>
+                                <td>{{ "{:,}".format(ward.count) }} {% if ward.score is defined %}renter households{% else %}homes{% endif %}</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: {{ ward.market_potential }}%">{{ ward.market_potential }}%</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Key Findings</h5>
+                </div>
+                <div class="card-body">
+                    {% for finding in data.key_findings %}
+                    <div class="mb-3">
+                        <p class="mb-0"><strong>âœ“</strong> {{ finding }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

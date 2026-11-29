@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Customer Segmentation</h1>
+    <p>Demographic breakdown of target audiences</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <h6>Renting Families with Children</h6>
+                <div class="stat-value text-primary">{{ data.renting_with_children }}</div>
+                <small class="text-muted">35% of market</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <h6>Young Couples</h6>
+                <div class="stat-value text-success">{{ data.couples }}</div>
+                <small class="text-muted">30% of market</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <h6>Single Professionals</h6>
+                <div class="stat-value text-info">{{ data.single_professionals }}</div>
+                <small class="text-muted">25% of market</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <h6>Other Groups</h6>
+                <div class="stat-value text-warning">{{ data.other }}</div>
+                <small class="text-muted">10% of market</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Segment Characteristics</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Renting Families</h6>
+                    <p>Seeking 2-3 bedroom homes in family-friendly wards with good schools and amenities.</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Young Couples</h6>
+                    <p>Interested in stylish 1-2 bedroom properties in vibrant, urban neighborhoods.</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Professionals</h6>
+                    <p>Looking for convenient studio to 1 bedroom flats near employment centers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Market Comparison</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="segmentChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById("segmentChart").getContext("2d");
+new Chart(ctx, {
+    type: "doughnut",
+    data: {
+        labels: ["Families", "Couples", "Professionals", "Other"],
+        datasets: [{
+            data: [{{ data.renting_with_children }}, {{ data.couples }}, {{ data.single_professionals }}, {{ data.other }}],
+            backgroundColor: ["#0d6efd", "#198754", "#0dcaf0", "#ffc107"]
+        }]
+    }
+});
+</script>
+{% endblock %}

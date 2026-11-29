@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1> Scoring Model</h1>
+    <p>Compare wards, adjust weightings, and recalculate rankings</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Scoring Weights</h5>
+            </div>
+            <div class="card-body">
+                <form id="weightsForm">
+                    {% for key, value in weights.items() %}
+                    <div class="mb-4">
+                        <label class="form-label"><strong>{{ key.replace("_", " ").title() }}</strong></label>
+                        <input type="range" class="form-range" name="{{ key }}" value="{{ value }}" min="0" max="1" step="0.05" oninput="updateLabel(this)">
+                        <small class="text-muted">{{ (value * 100)|int }}%</small>
+                    </div>
+                    {% endfor %}
+                </form>
+                <button class="btn btn-primary w-100 mb-2" onclick="calculateScores()">ðŸ”„ Recalculate</button>
+                <button class="btn btn-success w-100" onclick="exportScores()">ðŸ“¥ Export CSV</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Ward Rankings</h5>
+            </div>
+            <div class="card-body">
+                <div id="rankingsContent" class="table-responsive">
+                    <p class="text-muted">Loading rankings...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateLabel(input) {
+    const percent = Math.round(input.value * 100);
+    input.parentElement.querySelector('small').textContent = percent + '%';
+}
+
+function calculateScores() {
+    const weights = {};
+    document.querySelectorAll("#weightsForm input[type=range]").forEach(input => {
+        weights[input.name] = parseFloat(input.value);
+    });
+
+    fetch("/api/calculate-scores", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({weights: weights})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            let html = "<table class='table table-hover'><thead><tr><th>Rank</th><th>Ward</th><th>Score</th><th>Price</th><th>Demand</th><th>Location</th></tr></thead><tbody>";
+            data.data.forEach(d => {
+                html += `<tr><td><span class="badge bg-primary">${d.rank}</span></td><td>${d.ward}</td><td><strong>${d.score}</strong></td><td>${Math.round(d.components.price_competitiveness)}</td><td>${Math.round(d.components.market_demand)}</td><td>${Math.round(d.components.location_quality)}</td></tr>`;
+            });
+            html += "</tbody></table>";
+            document.getElementById("rankingsContent").innerHTML = html;
+        }
+    });
+}
+
+function exportScores() {
+    const weights = {};
+    document.querySelectorAll("#weightsForm input[type=range]").forEach(input => {
+        weights[input.name] = parseFloat(input.value);
+    });
+
+    fetch("/api/export-scores", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({weights: weights})
+    })
+    .then(r => r.blob())
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bristol_scores.csv";
+        a.click();
+    });
+}
+
+calculateScores();
+</script>
+{% endblock %}

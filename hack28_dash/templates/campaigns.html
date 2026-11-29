@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Campaign Planning</h1>
+    <p>Recommended target audiences, locations, and messaging strategy</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Target Audiences</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex align-items-start">
+                        <span style="color: #198754; margin-right: 15px; font-size: 20px;">👨‍👩‍👧</span>
+                        <div>
+                            <h6 class="mb-1">Renting Families with Children</h6>
+                            <small class="text-muted">35% of target market • Seeking 2-3 bed family homes in safe, school-friendly areas</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex align-items-start">
+                        <span style="color: #0dcaf0; margin-right: 15px; font-size: 20px;">👫</span>
+                        <div>
+                            <h6 class="mb-1">Young Couples</h6>
+                            <small class="text-muted">30% of target market • Interested in stylish 1-2 bed apartments in vibrant urban areas</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex align-items-start">
+                        <span style="color: #0d6efd; margin-right: 15px; font-size: 20px;">💼</span>
+                        <div>
+                            <h6 class="mb-1">Single Professionals</h6>
+                            <small class="text-muted">25% of target market • Looking for convenient studios/1 beds near employment centers</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex align-items-start">
+                        <span style="color: #ffc107; margin-right: 15px; font-size: 20px;">🏠</span>
+                        <div>
+                            <h6 class="mb-1">Other Demographics</h6>
+                            <small class="text-muted">10% of target market • Flexible segments with varied needs</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📡 Marketing Channels</h5>
+            </div>
+            <div class="card-body">
+                {% for channel in data.campaign_channels %}
+                <div class="mb-3">
+                    <div class="d-flex align-items-center">
+                        <input type="checkbox" class="form-check-input me-3" checked>
+                        <div>
+                            <h6 class="mb-0">
+                                {% if channel == "Social Media" %}Social Media
+                                {% elif channel == "Email" %} Email Marketing
+                                {% elif channel == "Direct Mail" %} Direct Mail
+                                {% elif channel == "Digital Ads" %} Digital Ads
+                                {% else %}{{ channel }}
+                                {% endif %}
+                            </h6>
+                            <small class="text-muted">
+                                {% if channel == "Social Media" %}Instagram, Facebook, TikTok targeting local renters
+                                {% elif channel == "Email" %}Newsletter campaigns to opted-in households
+                                {% elif channel == "Direct Mail" %}Targeted postcards to high-potential addresses
+                                {% elif channel == "Digital Ads" %}Google & programmatic display ads
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Recommended Campaign Locations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for location in data.recommended_locations %}
+                    <div class="col-md-4 mb-3">
+                        <div class="alert alert-success mb-0 h-100">
+                            <div style="font-size: 24px; margin-bottom: 10px;"></div>
+                            <strong>{{ location }}</strong><br>
+                            <small>High suitability score for target audiences</small><br>
+                            <div style="margin-top: 10px;">
+                                <span class="badge bg-success">Priority</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Marketing Messages</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for message in data.marketing_messages %}
+                    <div class="col-md-6 mb-3">
+                        <div class="p-4 border rounded-3 bg-light h-100" style="border-left: 4px solid #0d6efd;">
+                            <div style="font-size: 28px; margin-bottom: 10px;"></div>
+                            <p class="mb-0">
+                                <strong>{{ message }}</strong>
+                            </p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Campaign Strategy Overview</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center p-3">
+                            <div style="font-size: 32px; margin-bottom: 10px;"></div>
+                            <h6>Primary Target</h6>
+                            <p class="text-muted"><strong>Families with Children</strong><br>35% of budget</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3">
+                            <div style="font-size: 32px; margin-bottom: 10px;"></div>
+                            <h6>Primary Channel</h6>
+                            <p class="text-muted"><strong>Social Media & Digital</strong><br>60% of spend</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3">
+                            <div style="font-size: 32px; margin-bottom: 10px;"></div>
+                            <h6>Focus Locations</h6>
+                            <p class="text-muted"><strong>Top 5 High-Score Wards</strong><br>Central priority</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3">
+                            <div style="font-size: 32px; margin-bottom: 10px;"></div>
+                            <h6>Expected ROI</h6>
+                            <p class="text-muted"><strong>High Conversion</strong><br>Qualified leads</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Campaign Timeline</h5>
+            </div>
+            <div class="card-body">
+                <style>
+                    .timeline-item {
+                        display: flex;
+                        align-items: flex-start;
+                    }
+                    .timeline-item .timeline-week {
+                        flex: 0 0 90px;
+                        width: 90px;
+                        text-align: center;
+                        color: #0d6efd;
+                    }
+                </style>
+                <div class="timeline">
+                    <div class="mb-4 timeline-item">
+                        <div class="timeline-week">
+                            <strong>Week 1</strong>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Campaign Setup & Targeting</h6>
+                            <small class="text-muted">Define audience segments, set up tracking, create ad creatives</small>
+                        </div>
+                    </div>
+                    <div class="mb-4 timeline-item">
+                        <div class="timeline-week">
+                            <strong>Week 2-3</strong>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Campaign Launch</h6>
+                            <small class="text-muted">Deploy across social media, email, and digital channels</small>
+                        </div>
+                    </div>
+                    <div class="mb-4 timeline-item">
+                        <div class="timeline-week">
+                            <strong>Week 4-6</strong>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Monitor & Optimize</h6>
+                            <small class="text-muted">Track performance, adjust targeting, increase high-performing ads</small>
+                        </div>
+                    </div>
+                    <div class="mb-4 timeline-item">
+                        <div class="timeline-week">
+                            <strong>Week 7+</strong>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Scale & Report</h6>
+                            <small class="text-muted">Scale successful campaigns, generate performance reports, plan next phase</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+</body>
+</html>
