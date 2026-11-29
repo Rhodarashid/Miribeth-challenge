@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Location Analysis</h1>
+    <p>Ward-by-ward breakdown of market opportunities in Bristol</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Bristol Ward Rankings & Market Data</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th style="width: 8%;">Rank</th>
+                                <th style="width: 25%;">Ward Name</th>
+                                <th style="width: 15%;">Sale Median</th>
+                                <th style="width: 15%;">Renter Share</th>
+                                <th style="width: 18%;">Renter Households</th>
+                                <th style="width: 10%;">Score</th>
+                                <th style="width: 9%;">Potential</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ward in data.wards %}
+                            <tr>
+                                <td>
+                                    <span class="badge" style="background-color: {% if ward.rank <= 3 %}#FFD700{% elif ward.rank <= 5 %}#C0C0C0{% else %}#CD7F32{% endif %};">
+                                        #{{ ward.rank }}
+                                    </span>
+                                </td>
+                                <td><strong>{{ ward.ward }}</strong></td>
+                                <td><strong>£{{ "{:,}".format(ward.sale_median) }}</strong></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span>{{ ward.renter_share }}%</span>
+                                        <div class="progress ms-2" style="height: 20px; width: 100px;">
+                                            <div class="progress-bar bg-info" style="width: {{ ward.renter_share }}%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-secondary">{{ "{:,}".format(ward.renter_households) }}</span></td>
+                                <td>
+                                    <div style="font-weight: bold; color: {% if ward.score >= 80 %}#198754{% elif ward.score >= 60 %}#0dcaf0{% else %}#ff9800{% endif %};">
+                                        {{ ward.score }}
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if ward.score >= 80 %}
+                                    <span class="badge bg-success">Excellent</span>
+                                    {% elif ward.score >= 60 %}
+                                    <span class="badge bg-info">Good</span>
+                                    {% else %}
+                                    <span class="badge bg-warning">Fair</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Price Analysis</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="priceChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Renter Share by Ward</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="renterChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"> Key Insights</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="alert alert-info">
+                            <strong>Highest Opportunity:</strong><br>
+                            <span style="font-size: 18px; color: #0d6efd;">Central Ward</span><br>
+                            <small>Score: 98.1 | 3,764 renter households</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-success">
+                            <strong>Most Affordable:</strong><br>
+                            <span style="font-size: 18px; color: #198754;">Lawrence Hill</span><br>
+                            <small>£275,000 median | High demand</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-warning">
+                            <strong>Highest Value:</strong><br>
+                            <span style="font-size: 18px; color: #ff9800;">Hotwells & Harbourside</span><br>
+                            <small>£379,000 median | Premium location</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Price Chart
+const priceCtx = document.getElementById("priceChart").getContext("2d");
+new Chart(priceCtx, {
+    type: "bar",
+    data: {
+        labels: [{% for ward in data.wards %}"{{ ward.ward }}"{{ "," if not loop.last }}{% endfor %}],
+        datasets: [{
+            label: "Sale Median Price",
+            data: [{% for ward in data.wards %}{{ ward.sale_median }}{{ "," if not loop.last }}{% endfor %}],
+            backgroundColor: "#0d6efd",
+            borderColor: "#0a58ca",
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true },
+            title: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return "£" + (value / 1000).toFixed(0) + "k";
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Renter Share Chart
+const renterCtx = document.getElementById("renterChart").getContext("2d");
+new Chart(renterCtx, {
+    type: "bar",
+    data: {
+        labels: [{% for ward in data.wards %}"{{ ward.ward }}"{{ "," if not loop.last }}{% endfor %}],
+        datasets: [{
+            label: "Private Renter Share %",
+            data: [{% for ward in data.wards %}{{ ward.renter_share }}{{ "," if not loop.last }}{% endfor %}],
+            backgroundColor: "#198754",
+            borderColor: "#146c43",
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true },
+            title: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    callback: function(value) {
+                        return value + "%";
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
